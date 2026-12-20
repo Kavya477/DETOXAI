@@ -1,0 +1,26 @@
+* { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+body { background: #f4f6f9; color: #1f2937; margin: 0; padding: 24px; }
+.container { max-width: 820px; margin: 0 auto; }
+header { text-align: center; margin-bottom: 24px; }
+header h1 { margin: 0; font-size: 2rem; color: #111827; }
+header p { margin: 6px 0 0; color: #6b7280; }
+
+.card { background: #fff; border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; }
+textarea, select { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.95rem; margin-bottom: 14px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+button { background: #2563eb; color: #fff; border: none; padding: 12px 18px; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; width: 100%; }
+button:hover { background: #1d4ed8; }
+
+.output-box { background: #ecfdf5; border-left: 4px solid #10b981; padding: 12px; border-radius: 4px; font-size: 1rem; }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+.metric { background: #f9fafb; padding: 12px; border-radius: 6px; text-align: center; border: 1px solid #e5e7eb; }
+.metric span { display: block; font-size: 0.8rem; color: #6b7280; }
+.metric strong { font-size: 1.3rem; color: #111827; }
+
+.trace { padding-left: 18px; line-height: 1.7; font-size: 0.92rem; }
+code { background: #fef2f2; color: #b91c1c; padding: 2px 6px; border-radius: 4px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e5e7eb; }
+th { color: #6b7280; font-weight: 600; }

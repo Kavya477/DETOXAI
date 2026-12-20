@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DetoxiAI — Multilingual Toxic Text Moderation</title>
+    <link rel="stylesheet" href="{% static 'moderator/style.css' %}">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>DetoxiAI</h1>
+        <p>Multilingual Toxic Text Moderation &amp; Explainable Detoxification</p>
+    </header>
+
+    <form method="post" class="card">
+        {% csrf_token %}
+        <label for="text">Enter text to moderate</label>
+        <textarea id="text" name="text" rows="4" placeholder="Example: You are s.t.u.p.1.d and completely u$eless!" required>{{ form_data.text }}</textarea>
+
+        <div class="row">
+            <div>
+                <label for="language">Language</label>
+                <select id="language" name="language">
+                    {% for code, label in languages.items %}
+                        <option value="{{ code }}" {% if form_data.language == code %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label for="tone_style">Detoxification Tone</label>
+                <select id="tone_style" name="tone_style">
+                    {% for tone in tones %}
+                        <option value="{{ tone }}" {% if form_data.tone_style == tone %}selected{% endif %}>{{ tone|title }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <button type="submit">Analyze &amp; Detoxify</button>
+    </form>
+
+    {% if result %}
+    <section class="card result">
+        <h2>Detoxified Output</h2>
+        <p class="output-box">{{ result.detoxified_text }}</p>
+
+        <div class="metrics">
+            <div class="metric">
+                <span>Toxicity Score</span>
+                <strong>{{ result.toxicity_score }}</strong>
+            </div>
+            <div class="metric">
+                <span>Semantic Preservation</span>
+                <strong>{{ result.semantic_preservation }}%</strong>
+            </div>
+            <div class="metric">
+                <span>Latency</span>
+                <strong>{{ result.latency_ms }} ms</strong>
+            </div>
+        </div>
+
+        <h3>Explainable AI — 4-Stage Pipeline Trace</h3>
+        <ul class="trace">
+            <li><strong>1. Leetspeak Normalization:</strong> {{ result.stage1_leetspeak }}</li>
+            <li><strong>2. Punctuation Recovery:</strong> {{ result.stage2_punctuation }}</li>
+            <li><strong>3. Stemming:</strong> {{ result.stage3_stemmed }}</li>
+            <li><strong>4. Fuzzy Matches:</strong>
+                {% if result.flagged %}
+                    {% for f in result.flagged %}
+                        <code>{{ f.original_token }} → {{ f.matched_term }} ({{ f.similarity }}%)</code>{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                {% else %}
+                    None detected
+                {% endif %}
+            </li>
+        </ul>
+    </section>
+    {% endif %}
+
+    {% if recent_logs %}
+    <section class="card">
+        <h3>Recent Moderation Logs (SQLite)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Lang</th>
+                    <th>Tone</th>
+                    <th>Toxicity</th>
+                    <th>Latency</th>
+                    <th>Detoxified Text</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in recent_logs %}
+                <tr>
+                    <td>{{ log.language }}</td>
+                    <td>{{ log.tone_style|title }}</td>
+                    <td>{{ log.toxicity_score }}</td>
+                    <td>{{ log.latency_ms }} ms</td>
+                    <td>{{ log.detoxified_text|truncatechars:60 }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+    {% endif %}
+</div>
+</body>
+</html>
